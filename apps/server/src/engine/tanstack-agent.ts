@@ -25,6 +25,16 @@ import { map, mergeMap, type Observable } from "rxjs";
 import { z } from "zod";
 import { MODEL_MAX_RETRIES } from "../config.js";
 
+function requireProviderApiKey(provider: string, envVar: string, value: string | undefined): string {
+  const key = value?.trim();
+  if (!key) {
+    throw new Error(
+      `Missing ${envVar} for provider "${provider}". Refusing to fall back to OPENAI_API_KEY.`,
+    );
+  }
+  return key;
+}
+
 // Same "provider/model" strings, env vars and base URL formats as the AI SDK resolver in
 // @copilotkit/runtime. Each provider SDK retries transient failures up to MODEL_MAX_RETRIES times.
 export function adapter(spec: string) {
@@ -54,7 +64,7 @@ export function adapter(spec: string) {
         maxRetries: MODEL_MAX_RETRIES,
       });
     case "groq": {
-      const apiKey = process.env.GROQ_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
+      const apiKey = requireProviderApiKey("groq", "GROQ_API_KEY", process.env.GROQ_API_KEY);
       return createOpenaiChatCompletions(id as any, apiKey, {
         baseURL: process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1",
         maxRetries: MODEL_MAX_RETRIES,
@@ -64,7 +74,11 @@ export function adapter(spec: string) {
     case "kilo":
     case "kilo-auto": {
       const modelId = provider.toLowerCase() === "kilo-auto" ? `kilo-auto/${id}` : id;
-      const apiKey = process.env.KILO_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
+      const apiKey = requireProviderApiKey(
+        provider.toLowerCase(),
+        "KILO_API_KEY",
+        process.env.KILO_API_KEY,
+      );
       return createOpenaiChatCompletions(modelId as any, apiKey, {
         baseURL: process.env.KILO_BASE_URL || "https://ai-gateway.kilo.ai/api/v1",
         maxRetries: MODEL_MAX_RETRIES,
@@ -73,8 +87,11 @@ export function adapter(spec: string) {
     }
     case "nvidia":
     case "nim": {
-      const apiKey =
-        process.env.NVIDIA_NIM_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
+      const apiKey = requireProviderApiKey(
+        provider.toLowerCase(),
+        "NVIDIA_NIM_API_KEY",
+        process.env.NVIDIA_NIM_API_KEY,
+      );
       return createOpenaiChatCompletions(id as any, apiKey, {
         baseURL: process.env.NVIDIA_NIM_BASE_URL || "https://integrate.api.nvidia.com/v1",
         maxRetries: MODEL_MAX_RETRIES,
@@ -82,8 +99,11 @@ export function adapter(spec: string) {
       });
     }
     case "openrouter": {
-      const apiKey =
-        process.env.OPENROUTER_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
+      const apiKey = requireProviderApiKey(
+        "openrouter",
+        "OPENROUTER_API_KEY",
+        process.env.OPENROUTER_API_KEY,
+      );
       return createOpenaiChatCompletions(id as any, apiKey, {
         baseURL: process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1",
         maxRetries: MODEL_MAX_RETRIES,

@@ -354,3 +354,38 @@ test("Test 4: /api/openbot/status is protected by authentication middleware and 
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test("Test 5: POST /api/openbot/computers/:botId/navigate rejects non-http/https and malformed URLs with 422", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "openmuse-openbot-t5-"));
+  const db = await createStore({ dataDir: join(directory, "db") });
+  const config = makeConfig(directory, {
+    openbotEnabled: true,
+  });
+  const { app, agent } = await createApp(db, config);
+
+  try {
+    const signInRes = await app.request("/api/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    const { token } = await signInRes.json();
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    };
+
+    for (const badUrl of ["not-a-url", "javascript:alert(1)", "file:///etc/passwd", ""]) {
+      const res = await app.request("/api/openbot/computers/bot-99/navigate", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ url: badUrl }),
+      });
+      assert.equal(res.status, 422, `expected 422 for bad URL "${badUrl}", got ${res.status}`);
+    }
+  } finally {
+    await agent.stop();
+    await db.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});

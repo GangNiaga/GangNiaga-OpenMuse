@@ -132,6 +132,18 @@ export class OpenBotService {
   }
 }
 
+const navigateUrlSchema = z
+  .string()
+  .url()
+  .refine((value) => {
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "Navigation URL must use http or https");
+
 export function openbotRoutes(openbot: OpenBotService) {
   const router = new Hono();
 
@@ -204,7 +216,7 @@ export function openbotRoutes(openbot: OpenBotService) {
     const botId = c.req.param("botId");
     const body = z
       .object({
-        url: z.string(),
+        url: navigateUrlSchema,
         toolCallId: z.string().optional(),
       })
       .parse(await c.req.json());
@@ -248,7 +260,7 @@ function mapErrorStatus(err: OpenBotError): {
     case "disabled":
     case "not_configured":
     case "unavailable":
-      return { status: 503, outcomeUnknown: false, rule: err.rule };
+      return { status: 503, outcomeUnknown: !!err.outcomeUnknown, rule: err.rule };
     default:
       return { status: 500, outcomeUnknown: true, rule: err.rule };
   }
@@ -277,7 +289,7 @@ export function openbotTools(openbot: OpenBotService): ToolDefinition[] {
       description: "Dispatches a computer navigation task to GangNiagaBot via OpenBotAdapter.",
       parameters: z.object({
         botId: z.string().min(1).describe("The OpenBot computer / bot identifier"),
-        url: z.string().url().describe("The URL to navigate the bot to"),
+        url: navigateUrlSchema.describe("The http/https URL to navigate the bot to"),
         toolCallId: z.string().optional().describe("Optional tool call tracking ID"),
       }),
       execute: async ({ botId, url, toolCallId }) => {
