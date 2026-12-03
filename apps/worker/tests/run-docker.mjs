@@ -45,11 +45,13 @@ try {
   const fixtureUrl = `http://${fixtureBinding}`;
   let healthy = false;
   for (let attempt = 0; attempt < 30; attempt++) {
-    if (
-      await fetch(`${url}/health`)
-        .then((r) => r.ok)
-        .catch(() => false)
-    ) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2000);
+    const ok = await fetch(`${url}/health`, { signal: controller.signal })
+      .then((r) => r.ok)
+      .catch(() => false)
+      .finally(() => clearTimeout(timer));
+    if (ok) {
       healthy = true;
       break;
     }
