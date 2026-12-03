@@ -48,3 +48,10 @@ The `build:ios` and `build:android` commands validate and export platform JavaSc
 - Google connects through the system browser. Refresh the workspace after completing OAuth.
 
 Phone and wide layouts share Chat, Activity, Ideas, Goals and Apps. The task and notification sheets restore server state when reopened. Document and browser viewers have platform-specific files; presentation and state remain shared.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Verify mobile and web independently. Cross-app company access requires explicit identity, scoped transport and revocation; no shared database assumed.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md).

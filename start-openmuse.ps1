@@ -10,6 +10,7 @@ param(
   [switch]$NoBrowser,
   [switch]$Stop,
   [switch]$Status,
+  [switch]$ApiOnly,
   [int]$ApiPort = 8787,
   [int]$WebPort = 8081,
   [int]$WorkerPort = 8790
@@ -51,6 +52,38 @@ if ($Status) {
   return
 }
 
+if ($ApiOnly) {
+  if ($ApiPort -ne 8787) { throw "Owner local recovery uses port 8787." }
+  $existing = Get-PortPid $ApiPort
+  if ($existing) {
+    $h = Invoke-RestMethod "http://127.0.0.1:8787/api/health" -TimeoutSec 5
+    if (-not $h.ok -or $h.mode -ne "sample") { throw "Unexpected API listener; no process stopped." }
+    Write-Host "[OpenMuse] Local API already healthy; no restart."
+    return
+  }
+  $running = Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -match '^(node|bun)(\.exe)?$' -and
+    $_.CommandLine -match 'apps[/\\]server[/\\]src[/\\]index|start-local-api\.mjs'
+  }
+  if ($running) { throw "An API process may still be starting; inspect it before recovery." }
+  $logDir = Join-Path $Root ".openmuse"
+  $stamp = Get-Date -Format "yyyyMMdd-HHmmss-fff"
+  $node = (Get-Command node -ErrorAction Stop).Source
+  $p = Start-Process -FilePath $node -ArgumentList @("--import","tsx","scripts/start-local-api.mjs") -WorkingDirectory $Root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir "api-recovery-$stamp.out.log") -RedirectStandardError (Join-Path $logDir "api-recovery-$stamp.err.log")
+  for ($i = 0; $i -lt 30; $i++) {
+    if ($p.HasExited) { throw "OpenMuse API exited; inspect recovery log. No database reset was attempted." }
+    try {
+      $h = Invoke-RestMethod "http://127.0.0.1:8787/api/health" -TimeoutSec 3
+      if ($h.ok -and $h.mode -eq "sample" -and (Get-PortPid 8787) -eq $p.Id) {
+        Write-Host "[OpenMuse] Local API recovered, PID $($p.Id). Unattended worker paused."
+        return
+      }
+    } catch {}
+    Start-Sleep -Milliseconds 500
+  }
+  throw "API not healthy within bounded check; inspect logs and running process."
+}
+
 # 1. Pastikan .env wujud
 $envFile = Join-Path $Root ".env"
 if (-not (Test-Path $envFile)) {
@@ -59,6 +92,14 @@ if (-not (Test-Path $envFile)) {
     Copy-Item $example $envFile
     Write-Host "[OpenMuse] Fail .env dicipta daripada .env.example" -ForegroundColor Cyan
   }
+}
+
+# Local sample startup uses the same guarded source launcher as API recovery.
+# Never allow a stale compiled build or inherited test DATABASE_URL to replace the owner DB.
+$localSample = [bool](Get-Content -LiteralPath $envFile | Where-Object { $_ -match '^\s*WORKSPACE_MODE\s*=\s*sample\s*$' } | Select-Object -First 1)
+if ($localSample) {
+  if ($ApiPort -ne 8787 -or $WebPort -ne 8081) { throw "The owner local profile uses API 8787 and web 8081." }
+  & $PSCommandPath -ApiOnly -NoBrowser
 }
 
 # 2. Hentikan port lama jika aktif
@@ -94,7 +135,7 @@ Write-Host ""
 if ($ready) {
   Write-Host "[OpenMuse] Backend API SIAP & RESPONSIF! (Mode: $($res.mode))" -ForegroundColor Green
 } else {
-  Write-Host "[OpenMuse] Amaran: Backend mengambil masa lebih lama untuk boot." -ForegroundColor Yellow
+  throw "Backend API is not healthy; inspect logs before starting further services."
 }
 
 # 3b. Lancarkan Browser Worker (Port $WorkerPort)
@@ -144,7 +185,7 @@ if (-not $NoBrowser) {
 
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Green
-Write-Host "  OPENMUSE IS 100% FULLY FUNCTIONAL & OPERATIONAL!" -ForegroundColor Green
+Write-Host "  OPENMUSE STARTUP REQUESTED — VERIFY EACH SERVICE" -ForegroundColor Green
 Write-Host "  Backend API:    http://127.0.0.1:$ApiPort" -ForegroundColor Cyan
 Write-Host "  Browser Worker: http://127.0.0.1:$WorkerPort" -ForegroundColor Cyan
 Write-Host "  Web App UI:     http://localhost:$WebPort" -ForegroundColor Cyan

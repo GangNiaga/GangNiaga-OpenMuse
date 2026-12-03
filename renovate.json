@@ -1,9 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "local>CopilotKit/renovate"
-  ],
+  "extends": ["config:recommended", "local>CopilotKit/renovate"],
   "dependencyDashboard": {
     "enabled": false
   },
@@ -17,16 +14,12 @@
   },
   "packageRules": [
     {
-      "matchDatasources": [
-        "docker"
-      ],
+      "matchDatasources": ["docker"],
       "pinDigests": true
     },
     {
       "groupName": "github-actions",
-      "matchManagers": [
-        "github-actions"
-      ],
+      "matchManagers": ["github-actions"],
       "groupSlug": "github-actions"
     }
   ]

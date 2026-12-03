@@ -80,3 +80,10 @@ The [demo guide](DEMO.md) describes the native walkthrough. The CI workflow defi
 ## Still outside this release
 
 Health, bank, social, and WhatsApp connectors; a managed generated-tool registry; voice/media generation; automatic purchases/reservations; mobile push; multi-tenant identity; and full desktop VM isolation. See the [roadmap](../ROADMAP.md).
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+Require exact revision, authenticated web/mobile integration, isolated fixtures and reproducible tests. Distinguish runner failure from assertion failure.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md), [EXPANSION-TRACEABILITY.md](../../GangNiagaBot/docs/project/EXPANSION-TRACEABILITY.md).

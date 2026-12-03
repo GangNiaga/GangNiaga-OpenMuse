@@ -1,5 +1,7 @@
 # OpenMuse roadmap
 
+**Scope alignment:** [Owner execution alignment](../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md) preserves OpenMuse as a separate personal workspace. The local feature inventory is not a fresh mobile, production or authenticated Bot integration acceptance receipt.
+
 The release is a personal-agent alpha: delegate a job, inspect its plan, supply missing information, review an action, and return to a saved result. The [reference inventory](docs/FEATURES.md) is broader than this release.
 
 ## Shipped locally
@@ -30,3 +32,10 @@ The release is a personal-agent alpha: delegate a job, inspect its plan, supply 
 - [ ] Multi-user authentication, deployment hardening, retention/export controls, and operational recovery.
 
 Each item needs its own authentication, capability boundaries, failure behavior, and end-to-end evidence before it becomes a supported feature. No dates or third-party API access are promised.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+OpenMuse roadmap/jobs stay independent. Bot expansion is not permission to merge DBs, migrate personal data or register sibling tasks in Bot Kanban.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md), [EXPANSION-TRACEABILITY.md](../GangNiagaBot/docs/project/EXPANSION-TRACEABILITY.md).

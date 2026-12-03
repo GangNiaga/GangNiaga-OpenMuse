@@ -33,3 +33,10 @@ With `COMPUTER_PROVIDER=e2b-desktop`, each owner's computer is a dedicated E2B D
 A proposal is bound to the account, reviewed content, and applicable provider version. The server requires a recorded approval before dispatching a send or calendar change. An uncertain network outcome is retained for reconciliation. Cancellation stops later task steps; a provider request already in flight may still finish.
 
 A server-only CopilotKit Intelligence project key is needed for the sample walkthrough. CI uses synthetic keys and mocked Intelligence boundaries. No provider keys, personal data, or third-party logins are needed for CI. CopilotKit Intelligence and any configured model/provider operate under their own terms and data policies. Optional live Jev (`JEV_MODE=live`) sends the user's latest message, agent-written context, and candidate choices to TypeSafe; see [what live mode sends](docs/demos/jev-generative-ui.md#what-live-mode-sends-to-typesafe).
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Keep personal data, credentials, jobs and access scoped to authorized users. No implicit sync to Bot knowledge or Drive archives.
+
+Related: [COMPANY-BRAIN.md](../GangNiagaBot/docs/project/COMPANY-BRAIN.md), [DATA-FABRIC.md](../GangNiagaBot/docs/project/DATA-FABRIC.md).

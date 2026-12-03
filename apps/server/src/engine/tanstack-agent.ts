@@ -25,7 +25,11 @@ import { map, mergeMap, type Observable } from "rxjs";
 import { z } from "zod";
 import { MODEL_MAX_RETRIES } from "../config.js";
 
-function requireProviderApiKey(provider: string, envVar: string, value: string | undefined): string {
+function requireProviderApiKey(
+  provider: string,
+  envVar: string,
+  value: string | undefined,
+): string {
   const key = value?.trim();
   if (!key) {
     throw new Error(

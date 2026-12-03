@@ -1,5 +1,7 @@
 <div align="center">
 
+**Workspace navigation:** OpenMuse is a separate personal-agent repository; consult its own ROADMAP.md and docs/FEATURES.md. For independent cross-repo boundaries read ../AGENTS.md. GangNiagaBot parity uses ../GangNiagaBot/docs/project/START-HERE.md, not this roadmap. Local typecheck-output.txt is a historical log, not current verification. Statements elsewhere about production endpoints, prior HTTP 200 checks, CI, failover or containers are descriptions/earlier observations, not a fresh runtime certification. Verify independently before claiming readiness. This separate repository is not the GangNiagaBot execution queue. See [owner execution alignment](../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md) for cross-repo scope. Any cross-app access requires a tested per-user, revocable transport.
+
 # 🌌 GangNiaga-OpenMuse
 
 **Sovereign Personal & Enterprise AI Agent Control Plane**  
@@ -214,6 +216,18 @@ EXPO_PUBLIC_OPENBOT_URL=http://127.0.0.1:3001
 
 ### 4. Perintah Pembangunan Tempatan
 
+**Pemulihan workspace Owner (Windows, existing PGlite):**
+
+~~~powershell
+.\start-openmuse.ps1 -ApiOnly -NoBrowser
+~~~
+
+Buka http://localhost:8081. API health: http://localhost:8787/api/health. Mode sample loopback membenarkan login tanpa access key, tetapi endpoint workspace masih memerlukan session token yang sah. Live mode tetap memerlukan access key.
+
+Recovery menggunakan source semasa, membaca profil .env local, menolak database luar dan mengabaikan ambient DATABASE_URL (termasuk test global Windows). Data .openmuse/postgres mesti wujud; kegagalan membuka data menghentikan startup, bukan menukar database kepada kosong. Lock startup mengelakkan dua recovery processes; jika lock stale, periksa PID dan semua proses DB sebelum pemulihan manual. Jangan padam lock atau database secara membuta tuli. Task worker automatik dipause ketika recovery, supaya tugas tertunda tidak dijalankan tanpa pemeriksaan. Browser Worker kekal servis berasingan. Public deployment mesti melalui live authentication dan configuration yang disemak.
+
+
+
 ```sh
 # Melancarkan Pelayan Hono API (Port 8787)
 pnpm dev
@@ -299,3 +313,10 @@ Pengesahan berkala menunjukkan:
 
 * **Lesen**: Dilesenkan di bawah terma [MIT License](LICENSE).
 * **Asal**: Diinspirasikan oleh projek sumber terbuka CopilotKit OpenMuse dan dibangunkan semula secara berdaulat untuk ekosistem GangNiaga.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+Proposed Bot Data Fabric and Company Brain do not replace OpenMuse PGlite, personal jobs, auth or artifact ownership. Cross-app knowledge transport must be scoped and revocable.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md), [EXPANSION-TRACEABILITY.md](../GangNiagaBot/docs/project/EXPANSION-TRACEABILITY.md), [DATA-FABRIC.md](../GangNiagaBot/docs/project/DATA-FABRIC.md), [COMPANY-BRAIN.md](../GangNiagaBot/docs/project/COMPANY-BRAIN.md).

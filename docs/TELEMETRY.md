@@ -114,3 +114,10 @@ and check the OpenMuse tag, CLI-issued identity header, full sampling, explicit
 sampling override, both opt-outs and absence of the project key in the payload.
 These checks prove the local SDK contract; production delivery and identity
 resolution require the PostHog checks above.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+Preserve privacy/consent. Proposed Data Fabric does not authorize exporting private prompts or merging personal/company telemetry.
+
+Related: [DATA-FABRIC.md](../../GangNiagaBot/docs/project/DATA-FABRIC.md).

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tableResult, screenshotClip } from "../apps/worker/src/extraction.ts";
+import { screenshotClip, tableResult } from "../apps/worker/src/extraction.ts";
+
 test("table exports keep unique headers, empty cells, and safe CSV formula cells", () => {
   const matrix = [
     ["Name", "Name", ""],

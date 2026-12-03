@@ -1,5 +1,9 @@
 # OpenBot integration boundary
 
+**Local recovery, 29 November:** use the Owner API launcher in [README](../README.md). Local sample keyless sign-in does not authorize cross-origin public access. Recovery retains embedded PGlite, rejects ambient test DATABASE_URL, limits browser origins to localhost:8081, and pauses unattended task execution. OpenBot reachability is not proof of a real delegated model run.
+
+**Cross-repo boundary:** [Owner execution alignment](../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md) retains separate personal identity, job lifecycle and approvals. A capability endpoint is not an authenticated integration receipt. No shared admin credential or merged database.
+
 Inspected September 15, 2026: `CopilotKit/OpenBot` `main` at [`a96d88c6fb75385842529d7db7d463f4a8c4a86e`](https://github.com/CopilotKit/OpenBot/tree/a96d88c6fb75385842529d7db7d463f4a8c4a86e). This is a source inspection, not a running integration. OpenBot is an alpha template whose workspaces are private; depend on public CopilotKit/AG-UI protocols and an HTTP adapter, not OpenBot package imports. [Repository](https://github.com/CopilotKit/OpenBot/blob/a96d88c6fb75385842529d7db7d463f4a8c4a86e/README.md)
 
 ## Recommended OpenMuse configuration
@@ -74,3 +78,10 @@ For a later custom AG-UI agent, preserve opaque `forwardedProps.openbotRun` and 
 ## Remaining work
 
 No deployment, session bridge, native transport or live round trip is connected. Next, test sign-in, run/reconnect/stop, browser policy refusal and handover against a pinned deployment. The [roadmap](../ROADMAP.md) also requires mapping scheduled routines and durable task execution before extending the computer infrastructure. Keep Gmail/Calendar integrations in OpenMuse: upstream's catalogue currently ships Drive and Notion. Keep PDF processing in OpenMuse: channel uploads accept selected images and text formats, and reject `application/pdf` with 415. Upstream workspace files and desktop host-folder grants are separate capabilities; neither supplies a native PDF workflow. [Catalogue](https://github.com/CopilotKit/OpenBot/blob/a96d88c6fb75385842529d7db7d463f4a8c4a86e/server/src/plugins/catalogue.ts), [accepted formats](https://github.com/CopilotKit/OpenBot/blob/a96d88c6fb75385842529d7db7d463f4a8c4a86e/shared/attachments.ts#L104)
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+Keep per-user boundary. Do not infer shared identity, memory, jobs, grants or DB. Company Brain is Owner-only candidate. Test denial and revocation before expansion.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md), [EXPANSION-TRACEABILITY.md](../../GangNiagaBot/docs/project/EXPANSION-TRACEABILITY.md), [COMPANY-BRAIN.md](../../GangNiagaBot/docs/project/COMPANY-BRAIN.md).

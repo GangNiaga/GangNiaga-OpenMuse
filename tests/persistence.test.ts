@@ -21,6 +21,27 @@ test("fresh nested data directory starts and survives a database restart", async
   }
 });
 
+test("Postgres pool preserves explicit certificate verification and disable mode", async () => {
+  const verified = createPool("postgres://127.0.0.1:1/openmuse?sslmode=verify-full");
+  const disabled = createPool("postgres://127.0.0.1:1/openmuse?sslmode=disable");
+  try {
+    const verify = new (await import("pg")).default.Client(verified.options);
+    const plain = new (await import("pg")).default.Client(disabled.options);
+    const verifySsl: unknown = verify.ssl;
+    assert.notEqual(verifySsl, false);
+    assert.notEqual(
+      typeof verifySsl === "object" && verifySsl !== null && "rejectUnauthorized" in verifySsl
+        ? verifySsl.rejectUnauthorized
+        : undefined,
+      false,
+    );
+    assert.equal(plain.ssl, false);
+  } finally {
+    await verified.end();
+    await disabled.end();
+  }
+});
+
 test("idle Postgres client errors are logged instead of crashing the process", async (t) => {
   const logged = t.mock.method(console, "error", () => {});
   const pool = createPool("postgres://127.0.0.1:1/openmuse");

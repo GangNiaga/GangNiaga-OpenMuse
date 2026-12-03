@@ -24,3 +24,10 @@ An airy canvas, distinct gray and sky-blue message bubbles, large touch targets,
 ## Boundaries
 
 The computer provides persistent Chromium, documents, and an optional Linux container with a terminal and filesystem. The terminal has no network access, while the browser handles public web access. It is not a full operating-system VM or a graphical desktop. Live Rich Threads, model reasoning and Google accounts require credentials. See [computer setup](COMPUTER.md).
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Product experience remains personal-agent workspace. CEO/Boardroom are separate Bot candidates, not shipped OpenMuse functionality.
+
+Related: [CEO-ORCHESTRATION-PLAN.md](../../GangNiagaBot/docs/project/CEO-ORCHESTRATION-PLAN.md).

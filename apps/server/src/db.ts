@@ -1,6 +1,5 @@
-import { existsSync, renameSync, unlinkSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 import { backgroundFailure } from "./log.js";
@@ -177,24 +176,12 @@ export class Store {
 
 /** Idle clients can be disconnected by a database restart; without a listener pg's `error` event crashes the process. */
 export function createPool(connectionString: string) {
-  const isSsl = connectionString.includes("sslmode=") || connectionString.includes("supabase.com");
-  let cleanedConnectionString = connectionString;
-  if (isSsl) {
-    try {
-      const parsed = new URL(connectionString);
-      parsed.searchParams.delete("sslmode");
-      cleanedConnectionString = parsed.toString();
-    } catch {
-      cleanedConnectionString = connectionString
-        .replace(/([?&])sslmode=[^&]+(&|$)/, (_, p1, p2) => (p1 === "?" && p2 ? "?" : ""))
-        .replace(/[?&]$/, "");
-    }
+  // Preserve the operator's TLS settings and CA configuration.
+  const parsed = new URL(connectionString);
+  if (parsed.hostname.endsWith(".supabase.com") && !parsed.searchParams.has("sslmode")) {
+    parsed.searchParams.set("sslmode", "verify-full");
   }
-  const pool = new pg.Pool({
-    connectionString: cleanedConnectionString,
-    max: 5,
-    ...(isSsl ? { ssl: { rejectUnauthorized: false } } : {}),
-  });
+  const pool = new pg.Pool({ connectionString: parsed.toString(), max: 5 });
   pool.on("error", (error) => backgroundFailure("postgres pool", error));
   return pool;
 }
@@ -209,37 +196,20 @@ export async function createStore(
   } else {
     if (options.dataDir) {
       await mkdir(dirname(options.dataDir), { recursive: true, mode: 0o700 });
-      const pidFile = join(options.dataDir, "postgres", "postmaster.pid");
-      if (existsSync(pidFile)) {
-        try {
-          unlinkSync(pidFile);
-          console.log("[OpenMuse DB] Removed stale postmaster.pid from previous run");
-        } catch {}
-      }
     }
-    let embedded = new PGlite(options.dataDir);
+    const embedded = new PGlite(options.dataDir);
     try {
       await embedded.waitReady;
-    } catch (err: unknown) {
-      if (
-        options.dataDir &&
-        (String(err).includes("PANIC") ||
-          String(err).includes("Aborted") ||
-          String(err).includes("checkpoint"))
-      ) {
-        console.warn(
-          "[OpenMuse DB] Corrupted database detected during waitReady. Auto-recovering clean DB...",
-        );
-        try {
-          await embedded.close();
-        } catch {}
-        const backupDir = `${options.dataDir}.corrupted.${Date.now()}`;
-        renameSync(options.dataDir, backupDir);
-        embedded = new PGlite(options.dataDir);
-        await embedded.waitReady;
-      } else {
-        throw err;
-      }
+    } catch (error) {
+      // A failed open is not authorization to rename or replace owner data.
+      // Keep the original directory for a separately verified recovery.
+      try {
+        await embedded.close();
+      } catch {}
+      throw new Error(
+        "OpenMuse could not open its embedded database; original data retained. Inspect the database before recovery.",
+        { cause: error },
+      );
     }
     database = {
       query: (sql, params) => embedded.query<Row>(sql, params),

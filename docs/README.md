@@ -1,5 +1,7 @@
 # OpenMuse documentation
 
+**Workspace navigation:** [Owner execution alignment](../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md) preserves personal workspace ownership. Verify web/mobile and authenticated integration independently of GangNiagaBot parity.
+
 ## Watch OpenMuse
 
 [iPhone demo · 38 seconds](../assets/demos/2026-09-16/mobile.mp4) · [Web demo · 42 seconds](../assets/demos/2026-09-16/web.mp4) · [Recording notes and reproduction](DEMO.md)
@@ -21,3 +23,10 @@ The demos follow a request from chat to the agent's inline browser, then show ho
 - [Roadmap](../ROADMAP.md)
 - [Contributing](../CONTRIBUTING.md)
 - [Security](../SECURITY.md)
+
+<!-- gn-alignment-20261129-v2 -->
+## Current execution alignment (29 November 2026)
+
+Personal workspace verification stays independent. Company knowledge and artifacts need tested identity, access, provenance and revocation.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md), [EXPANSION-TRACEABILITY.md](../../GangNiagaBot/docs/project/EXPANSION-TRACEABILITY.md), [COMPANY-BRAIN.md](../../GangNiagaBot/docs/project/COMPANY-BRAIN.md).

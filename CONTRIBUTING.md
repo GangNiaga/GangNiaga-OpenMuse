@@ -52,3 +52,10 @@ Open an issue for substantial architecture or connector changes so contributors 
 Describe the problem, resulting behavior, and verification. Include a screenshot or short recording for UI changes and note any untested provider/platform path. Do not paste private account data or tokens in logs. Security reports follow [SECURITY.md](SECURITY.md).
 
 Contributions are accepted under the [MIT license](LICENSE).
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Use existing OpenMuse architecture and task flow. Bot Kanban and proposed Company Brain do not replace personal workspace authority.
+
+Related: [OWNER-EXECUTION-ALIGNMENT.md](../GangNiagaBot/docs/project/OWNER-EXECUTION-ALIGNMENT.md).

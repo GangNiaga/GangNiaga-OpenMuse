@@ -112,3 +112,10 @@ The E2B desktop provider differs from Docker in these ways:
 The E2B API key stays on the API host.
 
 This is a self-hosted, single-owner computer environment. Docker isolation does not provide a dedicated operating-system VM or a hostile-tenant security guarantee. The optional Colima VM provides the Linux host on macOS; the application still manages a Docker container within it.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Preserve personal computer isolation and scoped actions; NIAGA-HUB proposals do not authorize arbitrary host access or sandbox replacement.
+
+Related: [NIAGA-HUB-INFRASTRUCTURE.md](../../GangNiagaBot/docs/project/NIAGA-HUB-INFRASTRUCTURE.md).

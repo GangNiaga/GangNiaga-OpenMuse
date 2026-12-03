@@ -95,3 +95,10 @@ pnpm dev:browser
 ```
 
 The local worker binds to `127.0.0.1:8790` and stores profiles in `.openmuse/browser-profiles` by default. Docker sets `WORKER_HOST=0.0.0.0` inside its container; Compose publishes only the loopback host port. `WORKER_DATA_DIR` selects another private profile directory.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Preserve existing PGlite/job worker and sandbox boundaries. Bot Data Fabric is candidate only; no migration or shared queue implied.
+
+Related: [DATA-FABRIC.md](../../../GangNiagaBot/docs/project/DATA-FABRIC.md).

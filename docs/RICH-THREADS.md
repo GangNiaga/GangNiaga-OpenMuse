@@ -40,3 +40,10 @@ Run the browser worker using the `BROWSER_WORKER_URL` and `WORKER_TOKEN` setup i
 ## Validation scope
 
 The Rich Threads route tests run against the real CopilotKit runtime with a mocked Intelligence service boundary. They cover session enforcement, owner scoping, pagination, rename, archive, rich message preservation and provider failures. They do not replace a live account test for Intelligence WebSocket persistence/replay. That test requires a configured project key.
+
+<!-- gn-alignment-20261129-v2 -->
+## Current scope and alignment
+
+Preserve personal thread identity and artifacts; no implicit shared company thread, knowledge or approval authority.
+
+Related: [COMPANY-BRAIN.md](../../GangNiagaBot/docs/project/COMPANY-BRAIN.md).
